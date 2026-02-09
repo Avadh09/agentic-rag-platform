@@ -7,7 +7,19 @@ from sqlalchemy.orm import Session
 
 from app.db.deps import get_db
 
+from app.db.session import engine
+from app.db.base import Base
+from app.models.goals import Goals  # IMPORTANT: registers Goal with Base
+
+from app.api.goals import router as goals_router
+
 app = FastAPI(title="AI Company Copilot", version="0.1.0")
+
+app.include_router(goals_router)
+
+
+# ✅ create tables (Phase 2 MVP approach)
+Base.metadata.create_all(bind=engine)
 
 @app.get("/health")
 def health_check():
